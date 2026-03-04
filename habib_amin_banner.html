@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habib Amin – YouTube Banner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    gap: 16px;
+  }
+
+  .label {
+    color: #666;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Banner is 2560 × 1440 scaled to fit screen */
+  .banner-wrapper {
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 2560 / 1440;
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 40px 120px rgba(0,0,0,.7);
+  }
+
+  .banner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #faf6f0;
+    overflow: hidden;
+  }
+
+  /* Warm earthy gradient wash */
+  .bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 80% at 110% -10%, #e8c9a0 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at -10% 110%, #c9b99a 0%, transparent 55%),
+      #faf6f0;
+  }
+
+  /* Subtle grain texture */
+  .grain {
+    position: absolute;
+    inset: 0;
+    opacity: .18;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  /* Decorative large circle */
+  .circle-deco {
+    position: absolute;
+    width: 55%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid rgba(180,140,90,.25);
+    top: 50%;
+    left: 68%;
+    transform: translate(-50%, -50%);
+    animation: rotateSlow 30s linear infinite;
+  }
+  .circle-deco::before {
+    content: '';
+    position: absolute;
+    inset: 6%;
+    border-radius: 50%;
+    border: 1px dashed rgba(180,140,90,.18);
+  }
+
+  @keyframes rotateSlow {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* Horizontal rule lines */
+  .line-top, .line-bottom {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(140,100,60,.3) 30%, rgba(140,100,60,.3) 70%, transparent);
+  }
+  .line-top { top: 10%; }
+  .line-bottom { bottom: 10%; }
+
+  /* Main content area */
+  .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 8% 0 10%;
+  }
+
+  .tagline-top {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 1.1vw;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: #a07845;
+    margin-bottom: 1.2vw;
+    animation: fadeUp .8s ease both;
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 7vw;
+    font-weight: 700;
+    color: #1a1208;
+    line-height: 1;
+    letter-spacing: -.01em;
+    animation: fadeUp .8s .15s ease both;
+  }
+
+  .name em {
+    font-style: italic;
+    font-weight: 400;
+    color: #a07845;
+  }
+
+  .divider {
+    width: 5vw;
+    height: 2px;
+    background: linear-gradient(90deg, #a07845, #d4a96a);
+    margin: 1.8vw 0;
+    animation: expandWidth .8s .3s ease both;
+    transform-origin: left;
+  }
+
+  @keyframes expandWidth {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .tagline-bottom {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 1.3vw;
+    color: #5a4a35;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    animation: fadeUp .8s .4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(1.5vw); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Corner accent dots */
+  .dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a07845;
+    opacity: .5;
+  }
+  .dot.tl { top: 10%; left: 5%; }
+  .dot.tr { top: 10%; right: 5%; }
+  .dot.bl { bottom: 10%; left: 5%; }
+  .dot.br { bottom: 10%; right: 5%; }
+
+  /* Safe-zone guide (TV safe area – YouTube shows 1546×423 on all devices) */
+  .safe-zone {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60.4%;   /* 1546/2560 */
+    height: 29.4%;  /* 423/1440 */
+    border: 1px dashed rgba(160,120,70,.25);
+    pointer-events: none;
+  }
+
+  .safe-label {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: .6vw;
+    color: rgba(160,120,70,.45);
+    letter-spacing: .1em;
+    white-space: nowrap;
+  }
+
+  /* Download button */
+  .btn {
+    margin-top: 16px;
+    padding: 10px 28px;
+    background: #a07845;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn:hover { background: #7a5a30; }
+</style>
+</head>
+<body>
+
+<p class="label">YouTube Channel Banner · 2560 × 1440 px</p>
+
+<div class="banner-wrapper">
+  <div class="banner" id="banner">
+
+    <div class="bg-gradient"></div>
+    <div class="grain"></div>
+
+    <div class="circle-deco"></div>
+
+    <div class="line-top"></div>
+    <div class="line-bottom"></div>
+
+    <div class="dot tl"></div>
+    <div class="dot tr"></div>
+    <div class="dot bl"></div>
+    <div class="dot br"></div>
+
+    <div class="content">
+      <p class="tagline-top">Welcome to my world</p>
+      <h1 class="name">Habib <em>Amin</em></h1>
+      <div class="divider"></div>
+      <p class="tagline-bottom">Vlog · Lifestyle · Stories</p>
+    </div>
+
+    <div class="safe-zone">
+      <span class="safe-label">◀ Text safe zone – visible on all devices ▶</span>
+    </div>
+
+  </div>
+</div>
+
+<button class="btn" onclick="downloadBanner()">⬇ Save as PNG</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+async function downloadBanner() {
+  const banner = document.getElementById('banner');
+  const canvas = await html2canvas(banner, {
+    scale: 2.67, // renders near 2560px wide
+    useCORS: true,
+    backgroundColor: null
+  });
+  const link = document.createElement('a');
+  link.download = 'habib_amin_banner.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>
